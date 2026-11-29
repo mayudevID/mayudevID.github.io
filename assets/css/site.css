@@ -81,7 +81,7 @@
   --on-brand: #E6EDF5;
   --brand-mark-bg: #E6EDF5;
   --brand-mark-ink: #122137;
-  --brand-mark-accent: #095e56;
+  --brand-mark-accent: #087653;
   --panel-top-bg: #E6EDF5;
   --panel-top-ink: #132537;
   --panel-top-indicator: #0f766e;
@@ -143,7 +143,7 @@
     --on-brand: #E6EDF5;
     --brand-mark-bg: #E6EDF5;
     --brand-mark-ink: #122137;
-    --brand-mark-accent: #095e56;
+    --brand-mark-accent: #087653;
     --panel-top-bg: #E6EDF5;
     --panel-top-ink: #132537;
     --panel-top-indicator: #0f766e;
@@ -205,7 +205,7 @@ img { display: block; }
 .header-inner { width: min(var(--container), calc(100% - 48px)); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .site-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; font-size: 16px; font-weight: 800; letter-spacing: -.035em; }
 .site-brand:hover { color: var(--ink); }
-.brand-mark { width: 38px; height: 38px; background: var(--brand-mark-bg); color: var(--brand-mark-ink); display: grid; place-items: center; border-radius: 11px; font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: -.08em; }
+.brand-mark { width: 38px; height: 38px; background: var(--brand-mark-bg); color: var(--brand-mark-ink); display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: -.08em; }
 .brand-mark span { color: var(--brand-mark-accent); }
 .site-nav { display: flex; gap: 30px; align-items: center; }
 .site-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 650; transition: color .18s ease; }
