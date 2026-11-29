@@ -5,7 +5,7 @@ layout: default
 <article class="insight-page container" aria-labelledby="insight-title">
   <nav class="breadcrumbs" aria-label="{% if page.lang == 'id' %}Jejak navigasi{% else %}Breadcrumb{% endif %}">
     <ol>
-      <li><a href="{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}">{% if page.lang == 'id' %}Beranda{% else %}Home{% endif %}</a></li>
+      <li><a href="{% if page.lang == 'id' %}/id/{% else %}/{% endif %}">{% if page.lang == 'id' %}Beranda{% else %}Home{% endif %}</a></li>
       <li><a href="{{ page.insights_path }}">{% if page.lang == 'id' %}Wawasan Engineering{% else %}Engineering Insights{% endif %}</a></li>
       <li aria-current="page">{{ page.title | escape }}</li>
     </ol>

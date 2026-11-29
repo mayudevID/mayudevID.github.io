@@ -23,7 +23,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ORIGIN = "https://mydv.my.id"
-LANGUAGES = {"en": "/en/", "id": "/id/"}
+LANGUAGES = {"en": "/", "id": "/id/"}
 SEARCH_CONSOLE_TOKEN = "vvVXmwxXpFyMHO-Yhf4qhy7qRgbTwD_pnTpD8XuyDLY"
 PERSON_ID = ORIGIN + "/#person"
 WEBSITE_ID = ORIGIN + "/#website"
@@ -505,7 +505,7 @@ def check_project_pages(site: Path) -> list[str]:
 
     for slug, name in PROJECTS:
         localized_routes = {
-            "en": f"/en/projects/{slug}/",
+            "en": f"/projects/{slug}/",
             "id": f"/id/projects/{slug}/",
         }
         for lang, page_path in localized_routes.items():
@@ -685,9 +685,9 @@ def check_project_pages(site: Path) -> list[str]:
     }
     expected_routes = {
         route for slug, _name in PROJECTS
-        for route in (f"/en/projects/{slug}/", f"/id/projects/{slug}/")
+        for route in (f"/projects/{slug}/", f"/id/projects/{slug}/")
     }
-    expected_routes |= set(legacy_redirects()) - {"/"}
+    expected_routes |= set(legacy_redirects()) - {"/en/"}
     if generated_routes != expected_routes:
         errors.append(f"project page generation mismatch; missing={expected_routes - generated_routes}, extra={generated_routes - expected_routes}")
     for listing in (site / "projects" / "index.html", site / "en" / "projects" / "index.html", site / "id" / "projects" / "index.html"):
@@ -697,7 +697,7 @@ def check_project_pages(site: Path) -> list[str]:
 
 
 def legacy_redirects() -> dict[str, str]:
-    return {"/": LANGUAGES["en"]} | {f"/projects/{slug}/": f"/en/projects/{slug}/" for slug, _ in PROJECTS}
+    return {"/en/": LANGUAGES["en"]} | {f"/en/projects/{slug}/": f"/projects/{slug}/" for slug, _ in PROJECTS}
 
 
 def check_redirect_document(parser: Document, source: str, destination: str) -> list[str]:
@@ -711,8 +711,6 @@ def check_redirect_document(parser: Document, source: str, destination: str) -> 
         errors.append(f"{source}: legacy redirect must be non-indexable")
     if ("link", destination) not in parser.links:
         errors.append(f"{source}: missing accessible legacy redirect fallback link")
-    if source == "/" and meta_values(parser, name="google-site-verification") != [SEARCH_CONSOLE_TOKEN]:
-        errors.append("root redirect lost Search Console verification")
     return errors
 
 
@@ -751,7 +749,7 @@ def check_sitemap(site: Path) -> list[str]:
     required_html_urls = {ORIGIN + page for page in LANGUAGES.values()}
     required_html_urls |= {
         ORIGIN + route for slug, _name in PROJECTS
-        for route in (f"/en/projects/{slug}/", f"/id/projects/{slug}/")
+        for route in (f"/projects/{slug}/", f"/id/projects/{slug}/")
     }
     indexable_routes = {}
     for html_path in site.rglob("*.html"):
@@ -828,7 +826,7 @@ def check_insights(site: Path, catalog_path: Path = Path("_data/insights.json"))
         for language, title_key, draft_key, route_key in (("en", "title_en", "draft_en", "en_path"), ("id", "title_id", "draft_id", "id_path")):
             draft_path = Path(item.get(draft_key, ""))
             route = item.get(route_key, "")
-            if not route.startswith(("/en/insights/", "/id/insights/")) or not route.endswith("/"):
+            if not route.startswith(("/insights/", "/id/insights/")) or not route.endswith("/"):
                 errors.append(f"{article_id}: invalid {language} article route: {route}")
             if item.get("status") == "draft":
                 if not draft_path.is_file():
@@ -877,7 +875,7 @@ def check_insights(site: Path, catalog_path: Path = Path("_data/insights.json"))
                                 errors.append(f"{article_id}: {language} article must not be classified as ProfilePage")
                         except (json.JSONDecodeError, AttributeError, TypeError, StopIteration):
                             errors.append(f"{article_id}: {language} article JSON-LD is invalid or lacks TechArticle")
-        if item.get("en_path") != f"/en/insights/{item.get('slug', '')}/" or item.get("id_path") != f"/id/insights/{item.get('slug', '')}/":
+        if item.get("en_path") != f"/insights/{item.get('slug', '')}/" or item.get("id_path") != f"/id/insights/{item.get('slug', '')}/":
             errors.append(f"{article_id}: language routes do not match the stable slug")
         unknown_projects = set(item.get("related_projects", [])) - known_project_ids
         if unknown_projects:
@@ -897,7 +895,7 @@ def check_insights(site: Path, catalog_path: Path = Path("_data/insights.json"))
         if item.get("status") == "published" and any(item.get(field) != "approved" for field in ("translation_review", "editorial_review", "publication_review")):
             errors.append(f"{article_id}: translation, editorial, and publication review must be approved before publishing")
     if any(item.get("status") == "published" for item in insights):
-        for lang, route in (("en", "/en/insights/"), ("id", "/id/insights/")):
+        for lang, route in (("en", "/insights/"), ("id", "/id/insights/")):
             listing = site / route.lstrip("/") / "index.html"
             if not listing.is_file():
                 errors.append(f"published articles require a generated {lang} listing page: {route}")
@@ -905,7 +903,7 @@ def check_insights(site: Path, catalog_path: Path = Path("_data/insights.json"))
                 parser = Document()
                 parser.feed(listing.read_text(encoding="utf-8"))
                 expected_canonical = ORIGIN + route
-                expected_alternates = [("en", ORIGIN + "/en/insights/"), ("id", ORIGIN + "/id/insights/"), ("x-default", ORIGIN + "/en/insights/")]
+                expected_alternates = [("en", ORIGIN + "/insights/"), ("id", ORIGIN + "/id/insights/"), ("x-default", ORIGIN + "/insights/")]
                 if parser.canonicals != [expected_canonical] or parser.html_lang != lang:
                     errors.append(f"{lang} Insights listing canonical or HTML language is incorrect")
                 if parser.alternate_declarations != expected_alternates:

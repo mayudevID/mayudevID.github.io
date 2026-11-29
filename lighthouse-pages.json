@@ -1,11 +1,11 @@
 {
   "pages": [
-    {"name": "English homepage", "url": "/en/"},
+    {"name": "English homepage", "url": "/"},
     {"name": "Indonesian homepage", "url": "/id/"},
-    {"name": "Holy Smart", "url": "/en/projects/holy-smart/"},
+    {"name": "Holy Smart", "url": "/projects/holy-smart/"},
     {"name": "Ar-Rauda", "url": "/id/projects/ar-rauda/"},
-    {"name": "EMCare", "url": "/en/projects/emcare/"},
+    {"name": "EMCare", "url": "/projects/emcare/"},
     {"name": "KTADBRNR", "url": "/id/projects/ktadbrnr/"},
-    {"name": "Cling!", "url": "/en/projects/cling/"}
+    {"name": "Cling!", "url": "/projects/cling/"}
   ]
 }

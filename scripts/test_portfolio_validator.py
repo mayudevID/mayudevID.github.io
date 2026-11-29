@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_portfolio import check_insights, check_project_pages, check_sitemap, check_legacy_redirects
+from check_portfolio import check_insights, check_project_pages, check_sitemap, check_legacy_redirects, check_page
 
 
 class ProjectValidatorMutationTests(unittest.TestCase):
@@ -36,7 +36,7 @@ class ProjectValidatorMutationTests(unittest.TestCase):
         cls.temporary.cleanup()
 
     def assert_mutation_detected(self, transform, expected_error: str):
-        page = self.fixture / "en/projects/holy-smart/index.html"
+        page = self.fixture / "projects/holy-smart/index.html"
         original = page.read_text(encoding="utf-8")
         changed = transform(original)
         self.assertNotEqual(original, changed, "fixture mutation did not change the page")
@@ -48,13 +48,25 @@ class ProjectValidatorMutationTests(unittest.TestCase):
             page.write_text(original, encoding="utf-8")
 
     def test_legacy_redirect_wrong_target_is_detected(self):
-        page = self.fixture / "projects/holy-smart/index.html"
+        page = self.fixture / "en/projects/holy-smart/index.html"
         original = page.read_text(encoding="utf-8")
-        changed = original.replace("0; url=/en/projects/holy-smart/", "0; url=/en/projects/cling/")
+        changed = original.replace("0; url=/projects/holy-smart/", "0; url=/projects/cling/")
         self.assertNotEqual(original, changed)
         try:
             page.write_text(changed, encoding="utf-8")
             self.assertTrue(any("incorrect legacy meta refresh" in e for e in check_legacy_redirects(self.fixture)))
+        finally:
+            page.write_text(original, encoding="utf-8")
+
+    def test_root_noindex_is_detected(self):
+        page = self.fixture / "index.html"
+        original = page.read_text(encoding="utf-8")
+        changed = original.replace('name="robots" content="index, follow"', 'name="robots" content="noindex, follow"', 1)
+        self.assertNotEqual(original, changed)
+        try:
+            page.write_text(changed, encoding="utf-8")
+            errors = check_page(self.fixture, "en", "/")
+            self.assertTrue(any("noindex" in error for error in errors), "\n".join(errors))
         finally:
             page.write_text(original, encoding="utf-8")
 
@@ -73,7 +85,7 @@ class ProjectValidatorMutationTests(unittest.TestCase):
     def test_wrong_canonical_is_detected(self):
         def mutate(source: str) -> str:
             return source.replace(
-                '<link rel="canonical" href="https://mydv.my.id/en/projects/holy-smart/" />',
+                '<link rel="canonical" href="https://mydv.my.id/projects/holy-smart/" />',
                 '<link rel="canonical" href="https://mydv.my.id/" />',
                 1,
             )
@@ -129,7 +141,7 @@ class ProjectValidatorMutationTests(unittest.TestCase):
     def test_draft_sitemap_entry_is_detected(self):
         sitemap = self.fixture / "sitemap.xml"
         original = sitemap.read_text(encoding="utf-8")
-        sitemap.write_text(original.replace("</urlset>", "<url><loc>https://mydv.my.id/en/insights/draft-only/</loc></url></urlset>"), encoding="utf-8")
+        sitemap.write_text(original.replace("</urlset>", "<url><loc>https://mydv.my.id/insights/draft-only/</loc></url></urlset>"), encoding="utf-8")
         try:
             errors = check_sitemap(self.fixture)
             self.assertTrue(any("sitemap does not match generated indexable pages" in error for error in errors), "\n".join(errors))

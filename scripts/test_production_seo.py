@@ -37,12 +37,20 @@ class ProductionMonitorTests(unittest.TestCase):
     def test_inventory_is_derived_from_project_catalog_and_contains_both_locales(self):
         routes = monitor.expected_routes()
         self.assertEqual(len(routes), 22)
-        self.assertIn("/en/", routes)
-        self.assertNotIn("/", routes)
+        self.assertIn("/", routes)
+        self.assertNotIn("/en/", routes)
         self.assertIn("/id/", routes)
-        self.assertIn("/en/projects/holy-smart/", routes)
-        self.assertNotIn("/projects/holy-smart/", routes)
+        self.assertIn("/projects/holy-smart/", routes)
+        self.assertNotIn("/en/projects/holy-smart/", routes)
         self.assertIn("/id/projects/ktadbrnr/", routes)
+
+    def test_legacy_routes_point_to_prefix_free_english_pages(self):
+        redirects = monitor.legacy_redirects()
+        self.assertEqual(len(redirects), 11)
+        self.assertEqual(redirects["/en/"], "/")
+        self.assertEqual(redirects["/en/projects/holy-smart/"], "/projects/holy-smart/")
+        self.assertFalse(set(redirects) & monitor.expected_routes())
+        self.assertTrue(set(redirects.values()).issubset(monitor.expected_routes()))
 
     def test_http_failure_classes_preserve_transient_and_bot_protection_states(self):
         self.assertEqual(monitor.classify_http(404), "PERMANENT_HTTP_FAILURE")

@@ -32,7 +32,7 @@ npm run lighthouse:desktop
 
 The local Lighthouse commands require a compatible Chrome/Chromium executable. CI runs on `ubuntu-latest`, records Node, npm, LHCI, and Chrome versions, starts a temporary HTTP server for `_site`, and LHCI stops it after each run. Reports go to ignored `.lighthouseci/`. A failed audit still uploads available diagnostics.
 
-`lighthouse-pages.json` is the single representative audit inventory. It includes `/en/`, `/id/`, and English/Indonesian samples across enterprise, feature-rich mobile, internship, archived, and personal project categories. Update it when a representative route is removed or a better sample is needed. Full public route coverage belongs to the generated-site and production inventory checks.
+`lighthouse-pages.json` is the single representative audit inventory. It includes `/`, `/id/`, and English/Indonesian samples across enterprise, feature-rich mobile, internship, archived, and personal project categories. Update it when a representative route is removed or a better sample is needed. Full public route coverage belongs to the generated-site and production inventory checks.
 
 ## Quality policy
 
@@ -60,7 +60,7 @@ The site retains its Search Console verification metadata. Use the owner-authori
 2. **Indexing > Pages:** inspect indexed, discovered-but-not-indexed, crawled-but-not-indexed, duplicate/canonical classifications, exclusions, and errors. Check whether Google's selected canonical matches each intended localized URL.
 3. **Sitemaps:** submit `https://mydv.my.id/sitemap.xml` once, then review discovery, processing errors, and expected URL coverage. Compare reported routes with the 22 canonical HTML routes plus the CV PDF.
 4. **Experience > Core Web Vitals:** review mobile and desktop LCP, INP, and CLS when sufficient field data exists. Search Console may report insufficient data for a small portfolio.
-5. **URL Inspection:** inspect `/en/`, `/id/`, a professional project such as `/en/projects/holy-smart/`, and a personal project such as `/en/projects/cling/`. Live URL testing describes the current fetched page; the indexed version describes Google's last stored crawl. Technical eligibility does not prove indexing. Request indexing selectively when there is a material page change; do not request every URL after each deployment.
+5. **URL Inspection:** inspect `/`, `/id/`, a professional project such as `/projects/holy-smart/`, and a personal project such as `/projects/cling/`. Live URL testing describes the current fetched page; the indexed version describes Google's last stored crawl. Technical eligibility does not prove indexing. Request indexing selectively when there is a material page change; do not request every URL after each deployment.
 
 No Google Analytics, tracking script, Indexing API, or Search Console API credential was added. Ordinary portfolio pages are not eligible use cases for Google's Indexing API.
 
@@ -82,4 +82,4 @@ For a confirmed internal failure, reproduce the exact production URL and check t
 - [Chrome for Developers: Lighthouse Total Blocking Time](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time) — TBT is a Lighthouse lab metric.
 - [Chrome for Developers: Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) — official Lighthouse CI tooling and configuration.
 
-Legacy `/` and `/projects/{slug}/` are separately monitored for their static HTML redirect target; they are intentionally excluded from the canonical inventory and sitemap.
+Legacy `/en/` and `/en/projects/{slug}/` are separately monitored for their static HTML redirect target; they are intentionally excluded from the canonical inventory and sitemap.

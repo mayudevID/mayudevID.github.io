@@ -17,20 +17,20 @@
     <a class="skip-link" href="#main-content">Skip to content / Langsung ke konten</a>
     <header class="site-header">
         <div class="header-inner">
-            <a class="site-brand" href="{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}#top-{{ page.lang }}" aria-label="MayudevID, {% if page.lang == 'id' %}kembali ke beranda{% else %}back to home{% endif %}">
+            <a class="site-brand" href="{% if page.lang == 'id' %}/id/{% else %}/{% endif %}#top-{{ page.lang }}" aria-label="MayudevID, {% if page.lang == 'id' %}kembali ke beranda{% else %}back to home{% endif %}">
                 <span class="brand-mark" aria-hidden="true">m<span>.</span></span>
                 <span>MayudevID</span>
             </a>
             <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}#{% endif %}projects-{{ page.lang }}">{% if page.lang == 'id' %}Proyek{% else %}Projects{% endif %}</a>
-                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}#{% endif %}experience-{{ page.lang }}">{% if page.lang == 'id' %}Pengalaman{% else %}Experience{% endif %}</a>
-                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}#{% endif %}skills-{{ page.lang }}">{% if page.lang == 'id' %}Keahlian{% else %}Skills{% endif %}</a>
-                {% if published_insights.size > 0 %}<a href="{% if page.lang == 'id' %}/id/insights/{% else %}/en/insights/{% endif %}">{% if page.lang == 'id' %}Wawasan Engineering{% else %}Engineering Insights{% endif %}</a>{% endif %}
-                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/en/{% endif %}#{% endif %}contact-{{ page.lang }}">{% if page.lang == 'id' %}Kontak{% else %}Contact{% endif %}</a>
+                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/{% endif %}#{% endif %}projects-{{ page.lang }}">{% if page.lang == 'id' %}Proyek{% else %}Projects{% endif %}</a>
+                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/{% endif %}#{% endif %}experience-{{ page.lang }}">{% if page.lang == 'id' %}Pengalaman{% else %}Experience{% endif %}</a>
+                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/{% endif %}#{% endif %}skills-{{ page.lang }}">{% if page.lang == 'id' %}Keahlian{% else %}Skills{% endif %}</a>
+                {% if published_insights.size > 0 %}<a href="{% if page.lang == 'id' %}/id/insights/{% else %}/insights/{% endif %}">{% if page.lang == 'id' %}Wawasan Engineering{% else %}Engineering Insights{% endif %}</a>{% endif %}
+                <a href="{% if page.is_home %}#{% else %}{% if page.lang == 'id' %}/id/{% else %}/{% endif %}#{% endif %}contact-{{ page.lang }}">{% if page.lang == 'id' %}Kontak{% else %}Contact{% endif %}</a>
             </nav>
             <div class="header-actions">
                 <nav class="language-switch" aria-label="Language">
-                    <a href="{% if page.translation_url and page.lang == 'id' %}{{ page.translation_url }}{% elsif page.translation_url and page.lang == 'en' %}{{ page.url }}{% elsif page.is_home %}/en/{% elsif page.lang == 'id' %}/en/{% else %}/en/insights/{% endif %}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="page"{% endif %} aria-label="English">EN</a>
+                    <a href="{% if page.translation_url and page.lang == 'id' %}{{ page.translation_url }}{% elsif page.translation_url and page.lang == 'en' %}{{ page.url }}{% elsif page.is_home %}/{% elsif page.lang == 'id' %}/{% else %}/insights/{% endif %}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="page"{% endif %} aria-label="English">EN</a>
                     <a href="{% if page.translation_url and page.lang == 'en' %}{{ page.translation_url }}{% elsif page.translation_url and page.lang == 'id' %}{{ page.url }}{% elsif page.is_home %}/id/{% elsif page.lang == 'id' %}/id/{% else %}/id/insights/{% endif %}" lang="id" hreflang="id"{% if page.lang == 'id' %} aria-current="page"{% endif %} aria-label="Bahasa Indonesia">ID</a>
                 </nav>
                 <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">

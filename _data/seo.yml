@@ -26,16 +26,16 @@ person:
   alumni_of: Universitas Pembangunan Nasional Veteran Jakarta
 website_id: https://mydv.my.id/#website
 hreflang:
-  en: /en/
+  en: /
   id: /id/
-  x-default: /en/
+  x-default: /
 en:
   title: Maulana Yusuf | Flutter & Mobile App Developer
   description: Flutter developer specializing in Android and iOS applications, native integrations, and production-ready mobile solutions. Explore my projects and experience.
   locale: en_US
   alternate_locale: id_ID
   social_image_alt: MayudevID portfolio for Maulana Yusuf, Flutter and mobile developer
-  profile_id: https://mydv.my.id/en/#profilepage
+  profile_id: https://mydv.my.id/#profilepage
 id:
   title: Maulana Yusuf | Flutter & Mobile Developer Indonesia
   description: Portofolio Flutter Developer Indonesia dengan pengalaman membangun aplikasi Android dan iOS, integrasi native, serta pengembangan aplikasi produksi.

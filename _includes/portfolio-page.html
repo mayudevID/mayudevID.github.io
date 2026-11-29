@@ -218,7 +218,7 @@
         <div class="container">
             <div class="section-heading">
                 <div><p class="section-kicker">{% if lang == 'id' %}CATATAN TEKNIS{% else %}ENGINEERING NOTES{% endif %}</p><h2 id="insights-preview-title-{{ lang }}">{% if lang == 'id' %}Wawasan Engineering{% else %}Engineering Insights{% endif %}</h2></div>
-                <a class="text-link" href="{% if lang == 'id' %}/id/insights/{% else %}/en/insights/{% endif %}">{% if lang == 'id' %}Lihat semua artikel{% else %}View all insights{% endif %} ↗</a>
+                <a class="text-link" href="{% if lang == 'id' %}/id/insights/{% else %}/insights/{% endif %}">{% if lang == 'id' %}Lihat semua artikel{% else %}View all insights{% endif %} ↗</a>
             </div>
             <div class="insight-list" role="list" aria-label="{% if lang == 'id' %}Artikel terbaru{% else %}Recent articles{% endif %}">
                 {% for insight in published_insights limit:3 %}{% include insight-card.html insight=insight lang=lang %}{% endfor %}
@@ -252,7 +252,7 @@
                             <span class="details-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
                         </span>
                     </summary>
-                    <div class="prose case-study-content">{% include project-preview.html project=project lang=lang %}<p><a class="text-link" href="{% if lang == 'id' %}/id/projects/{{ project.slug }}/{% else %}/en/projects/{{ project.slug }}/{% endif %}">{% if lang == 'id' %}Baca studi kasus {{ project.name | escape }}{% else %}Read the {{ project.name | escape }} case study{% endif %}</a></p></div>
+                    <div class="prose case-study-content">{% include project-preview.html project=project lang=lang %}<p><a class="text-link" href="{% if lang == 'id' %}/id/projects/{{ project.slug }}/{% else %}/projects/{{ project.slug }}/{% endif %}">{% if lang == 'id' %}Baca studi kasus {{ project.name | escape }}{% else %}Read the {{ project.name | escape }} case study{% endif %}</a></p></div>
                 </details>
                 {% endfor %}
             </div>

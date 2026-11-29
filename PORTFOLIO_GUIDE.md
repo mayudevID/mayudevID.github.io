@@ -10,7 +10,7 @@ bundle exec jekyll serve --port 4001
 ```
 
 Open:
-- English (canonical): http://localhost:4001/en/
+- English (canonical): http://localhost:4001/
 - Indonesian: http://localhost:4001/id/
 
 This project uses only Jekyll 3.10 and the dependencies in `Gemfile.lock`. No React or npm build is required.
@@ -19,11 +19,10 @@ This project uses only Jekyll 3.10 and the dependencies in `Gemfile.lock`. No Re
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Legacy root redirect to `/en/` |
-| `pages/en/index.html` | English page: `/en/` |
+| `pages/index.html` | English page: `/` |
 | `pages/id/index.html` | Indonesian page: `/id/` |
 | `pages/{en,id}/projects/{slug}.html` | Canonical localized case studies; explicit permalinks |
-| `pages/redirects/projects/` | Old English project URL compatibility redirects |
+| `pages/redirects/en/` | Legacy English homepage and project URL compatibility redirects |
 | `_layouts/default.html` | Shared metadata, header, footer, SEO, layout |
 | `_includes/portfolio-page.html` | Shared page structure and localized featured previews |
 | `pages/en/portfolio.md` | English content and project details |
@@ -55,7 +54,7 @@ The Markdown sources are still canonical. The `<!-- PORTFOLIO:SECTION -->` marke
 
 The homepage biography, experience and contact sections come from these Markdown sources. Project descriptions, image galleries and store links come from `_data/projects.yml`. **Do not change existing company names, employment dates, app identifiers, or store links without explicit verification.**
 
-Local asset references must be **root-relative**, such as `/assets/projects/holy_smart/1.png`, so they work on both `/en/` and `/id/`.
+Local asset references must be **root-relative**, such as `/assets/projects/holy_smart/1.png`, so they work on both `/` and `/id/`.
 
 Project screenshots live in `assets/projects/` (`ar_rauda`, `dtg_soms`, `got_agency`, `holy_smart`, `holy_world`, and `ktadbrnr`). Store badges live in `assets/platform/` (`app_store` and `play_store`). Shared site assets such as CSS, JavaScript, and the favicon stay directly under `assets/` or in their existing `css/` and `js/` folders.
 
@@ -85,7 +84,7 @@ GitHub Actions runs these on pushes to `main` and on pull requests. It checks bo
 
 ## Visual and Lighthouse checks
 
-Use Chrome DevTools Lighthouse against both `/en/` and `/id/` (mobile & desktop), and test the following viewports: **320px, 375px, 768px, 1024px, and 1440px**. Verify no horizontal overflow; the EN/ID links, keyboard focus, mobile menu, screenshot gallery, case-study accordions, Download CV, and Google Play/App Store links.
+Use Chrome DevTools Lighthouse against both `/` and `/id/` (mobile & desktop), and test the following viewports: **320px, 375px, 768px, 1024px, and 1440px**. Verify no horizontal overflow; the EN/ID links, keyboard focus, mobile menu, screenshot gallery, case-study accordions, Download CV, and Google Play/App Store links.
 
 Suggested manual Lighthouse targets: **Accessibility ≥ 95**, **Best Practices ≥ 95**, **SEO ≥ 95** and **Performance ≥ 85** on mobile. These are targets, not measured results. Compressing large PNG screenshots and doing real-browser testing are useful follow-up tasks.
 
@@ -95,6 +94,6 @@ Professional homepage dropdowns use `_includes/project-preview.html` (three sele
 
 ## Multilingual URLs
 
-Canonical English routes use `/en/`, Indonesian routes use `/id/`. Source pages are under `pages/{en,id}/` and their explicit permalinks keep `/pages/` out of public URLs. `/` and each old `/projects/{slug}/` use immediate static HTML redirects with canonical destination, noindex, and a fallback link; GitHub Pages does not provide per-page HTTP 301 configuration. The redirect script preserves query strings and fragments. Keep legacy redirects and the root Search Console verification tag. The sitemap lists 22 canonical HTML pages and the existing CV PDF, never the redirects. Shared Person/WebSite IDs remain stable at the domain root. English x-default points to the canonical `/en/` route (or corresponding English project).
+Canonical English routes use `/` and `/projects/{slug}/`, Indonesian routes use `/id/` and `/id/projects/{slug}/`. Source pages are under `pages/{en,id}/` and their explicit permalinks keep `/pages/` out of public URLs. `/en/` and `/en/projects/{slug}/` use immediate static HTML redirects with canonical destination, noindex, and a fallback link; GitHub Pages does not provide per-page HTTP 301 configuration. The redirect script preserves query strings and fragments. Keep legacy redirects and the root Search Console verification tag. The sitemap lists 22 canonical HTML pages and the existing CV PDF, never the redirects. Shared Person/WebSite IDs remain stable at the domain root. English x-default points to the canonical `/` route (or corresponding English project).
 
 Case-study pages display the complete approved screenshot gallery inside the project header. The gallery scrolls horizontally when needed; no separate screenshots or related-projects section is rendered. The homepage previews remain unchanged. Keep unpublished admin images excluded.

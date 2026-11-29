@@ -6,7 +6,7 @@
 <article class="project-page container" aria-labelledby="project-title">
   <nav class="breadcrumbs" aria-label="{% if lang == 'id' %}Jejak navigasi{% else %}Breadcrumb{% endif %}">
     <ol>
-      <li><a href="{% if lang == 'id' %}/id/{% else %}/en/{% endif %}">{% if lang == 'id' %}Beranda{% else %}Home{% endif %}</a></li>
+      <li><a href="{% if lang == 'id' %}/id/{% else %}/{% endif %}">{% if lang == 'id' %}Beranda{% else %}Home{% endif %}</a></li>
       <li aria-current="page">{{ project.name | escape }}</li>
     </ol>
   </nav>
@@ -65,5 +65,5 @@
   {% endif %}
   {% assign published_insights = site.data.insights | where: 'status', 'published' %}{% assign matched_insights = '' | split: '' %}{% for insight in published_insights %}{% if insight.related_projects contains project.project_id %}{% assign matched_insights = matched_insights | push: insight %}{% endif %}{% endfor %}{% if matched_insights.size > 0 %}
   <nav class="project-section related-projects" aria-labelledby="related-insights-{{ project.slug }}"><h2 id="related-insights-{{ project.slug }}">{% if lang == 'id' %}Artikel terkait{% else %}Related engineering insights{% endif %}</h2><ul>{% for insight in matched_insights %}{% assign insight_path = insight.en_path %}{% if lang == 'id' %}{% assign insight_path = insight.id_path %}{% endif %}<li><a href="{{ insight_path | escape }}">{% if lang == 'id' %}{{ insight.title_id | escape }}{% else %}{{ insight.title_en | escape }}{% endif %}</a></li>{% endfor %}</ul></nav>{% endif %}
-  <p class="project-return"><a class="button button-primary" href="{% if lang == 'id' %}/id/#projects-id{% else %}/en/#projects-en{% endif %}">{% if lang == 'id' %}Kembali ke proyek{% else %}Return to portfolio{% endif %}</a></p>
+  <p class="project-return"><a class="button button-primary" href="{% if lang == 'id' %}/id/#projects-id{% else %}/#projects-en{% endif %}">{% if lang == 'id' %}Kembali ke proyek{% else %}Return to portfolio{% endif %}</a></p>
 </article>

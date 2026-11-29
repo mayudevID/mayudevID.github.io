@@ -61,7 +61,7 @@
 {% assign webpage_id = canonical | append: '#webpage' %}
 {% assign work_id = canonical | append: '#case-study' %}
 {% assign breadcrumb_id = canonical | append: '#breadcrumb' %}
-{% if page.project_page or page.article_page or page.insights_index_page %}{% assign breadcrumb_home = site.url | append: '/en/' %}{% if page.lang == 'id' %}{% assign breadcrumb_home = site.url | append: '/id/' %}{% endif %}{% endif %}
+{% if page.project_page or page.article_page or page.insights_index_page %}{% assign breadcrumb_home = site.url | append: '/' %}{% if page.lang == 'id' %}{% assign breadcrumb_home = site.url | append: '/id/' %}{% endif %}{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

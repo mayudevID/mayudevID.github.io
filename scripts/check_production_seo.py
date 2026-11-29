@@ -39,9 +39,9 @@ def classify_http(status: int) -> str:
 
 def expected_routes() -> set[str]:
     """Routes derive from the validator's canonical project catalog."""
-    routes = {"/en/", "/id/"}
+    routes = {"/", "/id/"}
     for slug, _ in PROJECTS:
-        routes.update({f"/en/projects/{slug}/", f"/id/projects/{slug}/"})
+        routes.update({f"/projects/{slug}/", f"/id/projects/{slug}/"})
     return routes
 
 
@@ -129,8 +129,8 @@ def check_production() -> dict:
         if page.canonicals != [canonical]:
             page_errors.append(f"canonical mismatch: {page.canonicals}")
         lang = "id" if route.startswith("/id/") else "en"
-        base = route.replace("/id/", "/en/", 1) if lang == "id" else route
-        id_route = base.replace("/en/", "/id/", 1) if lang == "en" else route
+        base = "/" + route.removeprefix("/id/") if lang == "id" else route
+        id_route = "/id" + base if lang == "en" else route
         expected_alternates = {"en": ORIGIN + base, "id": ORIGIN + id_route, "x-default": ORIGIN + base}
         if len(page.alternate_declarations) != 3 or dict(page.alternate_declarations) != expected_alternates:
             page_errors.append("hreflang/x-default declarations do not match route pair")
@@ -161,13 +161,13 @@ def check_production() -> dict:
             types = [entity.get("@type") for entity in graph]
             if len(types) != len(set(types)):
                 page_errors.append("duplicate primary structured data types")
-            expected_types = {"Person", "WebSite", "ProfilePage"} if route in {"/en/", "/id/"} else {"Person", "WebSite", "WebPage", "CreativeWork", "BreadcrumbList"}
+            expected_types = {"Person", "WebSite", "ProfilePage"} if route in {"/", "/id/"} else {"Person", "WebSite", "WebPage", "CreativeWork", "BreadcrumbList"}
             if set(types) != expected_types:
                 page_errors.append(f"structured data types mismatch: {types}")
             if not any(entity.get("@id") == ORIGIN + "/#person" for entity in graph):
                 page_errors.append("shared Person entity identifier missing")
             entities = {entity.get("@type"): entity for entity in graph}
-            if route in {"/en/", "/id/"}:
+            if route in {"/", "/id/"}:
                 profile = entities.get("ProfilePage", {})
                 if profile.get("url") != canonical or profile.get("mainEntity", {}).get("@id") != ORIGIN + "/#person":
                     page_errors.append("ProfilePage canonical or Person relationship mismatch")
@@ -266,8 +266,8 @@ def check_production() -> dict:
             if route not in expected:
                 continue
             lang = "id" if route.startswith("/id/") else "en"
-            base = route.replace("/id/", "/en/", 1) if lang == "id" else route
-            id_route = base.replace("/en/", "/id/", 1) if lang == "en" else route
+            base = "/" + route.removeprefix("/id/") if lang == "id" else route
+            id_route = "/id" + base if lang == "en" else route
             alternates = {(node.attrib.get("hreflang"), node.attrib.get("href")) for node in entry.findall("xhtml:link", NS)}
             wanted = {("en", ORIGIN + base), ("id", ORIGIN + id_route), ("x-default", ORIGIN + base)}
             if alternates != wanted:

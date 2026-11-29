@@ -34,5 +34,8 @@ jobs:
       - name: Test project validator regression detection
         run: python3 scripts/test_portfolio_validator.py --site _site
 
+      - name: Test production SEO monitor
+        run: python3 scripts/test_production_seo.py
+
       - name: Validate JavaScript syntax
         run: node --check assets/js/site.js
