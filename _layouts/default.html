@@ -8,7 +8,9 @@
 
     <meta name="google-site-verification" content="vvVXmwxXpFyMHO-Yhf4qhy7qRgbTwD_pnTpD8XuyDLY" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1520" media="(prefers-color-scheme: dark)" />
+    {% include theme-init.html %}
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script src="/assets/js/site.js" defer></script>
 </head>
@@ -33,6 +35,7 @@
                     <a href="{% if page.translation_url and page.lang == 'id' %}{{ page.translation_url }}{% elsif page.translation_url and page.lang == 'en' %}{{ page.url }}{% elsif page.is_home %}/{% elsif page.lang == 'id' %}/{% else %}/insights/{% endif %}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="page"{% endif %} aria-label="English">EN</a>
                     <a href="{% if page.translation_url and page.lang == 'en' %}{{ page.translation_url }}{% elsif page.translation_url and page.lang == 'id' %}{{ page.url }}{% elsif page.is_home %}/id/{% elsif page.lang == 'id' %}/id/{% else %}/id/insights/{% endif %}" lang="id" hreflang="id"{% if page.lang == 'id' %} aria-current="page"{% endif %} aria-label="Bahasa Indonesia">ID</a>
                 </nav>
+                {% include theme-toggle.html %}
                 <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
                     <span></span><span></span><span></span>
                 </button>

@@ -7,6 +7,7 @@ default_lang: en
 # Keep development-only files out of the published site.
 exclude:
   - PORTFOLIO_GUIDE.md
+  - THEME_IMPLEMENTATION_REPORT.md
   - scripts
   - vendor
   - Gemfile

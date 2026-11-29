@@ -1,0 +1,51 @@
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const key = 'mayudevid-theme';
+  const valid = value => value === 'light' || value === 'dark';
+  const media = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let explicit = null;
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (valid(stored)) explicit = stored;
+  } catch { /* Storage can be disabled; keep an in-memory preference. */ }
+  let toggle;
+  function apply() {
+    const theme = explicit || (media && media.matches ? 'dark' : 'light');
+    root.dataset.theme = theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+      meta.content = theme === 'dark' ? '#0D1520' : '#f8fafc';
+    });
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? toggle.dataset.titleLight : toggle.dataset.titleDark;
+    }
+  }
+  apply();
+  root.dataset.themeReady = '';
+  const onSystemChange = () => { if (!explicit) apply(); };
+  if (media) {
+    if (typeof media.addEventListener === 'function') media.addEventListener('change', onSystemChange);
+    else if (typeof media.addListener === 'function') media.addListener(onSystemChange);
+  }
+  window.addEventListener('storage', event => {
+    try { if (event.storageArea !== window.localStorage) return; } catch { return; }
+    if (event.key === key || event.key === null) {
+      explicit = valid(event.newValue) ? event.newValue : null;
+      apply();
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    toggle = document.querySelector('.theme-toggle');
+    if (!toggle) return;
+    apply();
+    toggle.addEventListener('click', () => {
+      explicit = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { window.localStorage.setItem(key, explicit); } catch { /* Session-only fallback. */ }
+      apply();
+    });
+  });
+})();
+</script>
