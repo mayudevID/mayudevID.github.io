@@ -86,6 +86,7 @@
       "@id": {{ site.data.seo.website_id | jsonify }},
       "url": {{ website_url | jsonify }},
       "name": {{ site.data.seo.site_name | jsonify }},
+      "alternateName": {{ site.data.seo.site_alternate_name | jsonify }},
       "inLanguage": ["en", "id"],
       "publisher": { "@id": {{ person.id | jsonify }} }
     },
