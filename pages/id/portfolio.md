@@ -105,8 +105,10 @@ S1 Sistem Informasi | Sep 2020 - Jul 2024
 
 ## Sertifikasi dan Pelatihan
 
-- Menjadi Android Developer Expert - Dicoding (2022)
-- Menjadi Flutter Developer Expert - Dicoding (2022)
+- Menjadi Android Developer Expert - Dicoding (2022)  
+  <a class="button button-secondary certificate-link" href="/certificates/Menjadi%20Android%20Developer%20Expert.pdf" target="_blank" rel="noopener noreferrer" aria-label="Lihat sertifikat Menjadi Android Developer Expert (PDF, tab baru)">Lihat Sertifikat (PDF) <span aria-hidden="true">↗</span></a>
+- Menjadi Flutter Developer Expert - Dicoding (2022)  
+  <a class="button button-secondary certificate-link" href="/certificates/Menjadi%20Flutter%20Developer%20Expert.pdf" target="_blank" rel="noopener noreferrer" aria-label="Lihat sertifikat Menjadi Flutter Developer Expert (PDF, tab baru)">Lihat Sertifikat (PDF) <span aria-hidden="true">↗</span></a>
 
 ---
 

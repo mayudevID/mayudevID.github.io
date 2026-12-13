@@ -337,6 +337,7 @@ img { display: block; }
 .info-card { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: 18px; }
 .card-label { margin-bottom: 18px; }
 .info-card h3 { font-size: 19px; margin-top: 0; }
+.info-card .certificate-link { margin-top: 8px; min-height: 44px; padding: 8px 12px; font-size: 12px; gap: 8px; }
 
 .contact-section { padding-block: 0 90px; }
 .contact-panel { background: #132b36; color: white; border-radius: 24px; padding: clamp(30px, 6vw, 70px); display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items: center; }

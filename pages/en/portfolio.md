@@ -105,8 +105,10 @@ Bachelor of Information Systems | Sep 2020 - Jul 2024
 
 ## Certifications and Training
 
-- Menjadi Android Developer Expert - Dicoding (2022)
-- Menjadi Flutter Developer Expert - Dicoding (2022)
+- Menjadi Android Developer Expert - Dicoding (2022)  
+  <a class="button button-secondary certificate-link" href="/certificates/Menjadi%20Android%20Developer%20Expert.pdf" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Menjadi Android Developer Expert (PDF, new tab)">View Certificate (PDF) <span aria-hidden="true">↗</span></a>
+- Menjadi Flutter Developer Expert - Dicoding (2022)  
+  <a class="button button-secondary certificate-link" href="/certificates/Menjadi%20Flutter%20Developer%20Expert.pdf" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Menjadi Flutter Developer Expert (PDF, new tab)">View Certificate (PDF) <span aria-hidden="true">↗</span></a>
 
 ---
 
