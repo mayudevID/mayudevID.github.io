@@ -777,8 +777,7 @@ def check_sitemap(site: Path) -> list[str]:
                 (link.get("hreflang"), link.get("href"))
                 for link in entry.findall(f"{xhtml_namespace}link")
             }
-            # HTML head annotations are validated separately; sitemap alternates are optional.
-            if alternates and alternates != expected:
+            if alternates != expected:
                 errors.append(f"sitemap hreflang annotations are incorrect for {location}: {alternates}")
             lastmod = entry.findtext(f"{namespace}lastmod")
             if location in {ORIGIN + page for page in LANGUAGES.values()} and not lastmod:

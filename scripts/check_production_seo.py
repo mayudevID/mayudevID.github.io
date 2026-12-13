@@ -270,8 +270,7 @@ def check_production() -> dict:
             id_route = "/id" + base if lang == "en" else route
             alternates = {(node.attrib.get("hreflang"), node.attrib.get("href")) for node in entry.findall("xhtml:link", NS)}
             wanted = {("en", ORIGIN + base), ("id", ORIGIN + id_route), ("x-default", ORIGIN + base)}
-            # HTML head annotations are validated separately; sitemap alternates are optional.
-            if alternates and alternates != wanted:
+            if alternates != wanted:
                 errors.append(f"sitemap hreflang mismatch for {loc}")
             lastmod = entry.findtext("sm:lastmod", default="", namespaces=NS)
             if lastmod:
