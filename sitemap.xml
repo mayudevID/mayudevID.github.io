@@ -1,141 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mydv.my.id/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/" />
   </url>
   <url>
     <loc>https://mydv.my.id/id/</loc>
     <lastmod>2026-11-27T00:00:00+00:00</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/" />
   </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/ar-rauda/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/ar-rauda/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/ar-rauda/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/ar-rauda/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/bloom/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/bloom/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/bloom/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/bloom/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/cling/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/cling/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/cling/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/cling/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/dtg-soms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/dtg-soms/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/dtg-soms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/dtg-soms/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/emcare/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/emcare/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/emcare/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/emcare/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/got-agency/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/got-agency/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/got-agency/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/got-agency/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/holy-smart/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/holy-smart/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/holy-smart/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/holy-smart/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/holy-world/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/holy-world/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/holy-world/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/holy-world/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/kbbi-daring/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/kbbi-daring/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/kbbi-daring/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/kbbi-daring/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/id/projects/ktadbrnr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/ktadbrnr/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/ktadbrnr/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/ktadbrnr/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/ar-rauda/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/ar-rauda/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/ar-rauda/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/ar-rauda/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/bloom/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/bloom/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/bloom/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/bloom/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/cling/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/cling/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/cling/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/cling/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/dtg-soms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/dtg-soms/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/dtg-soms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/dtg-soms/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/emcare/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/emcare/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/emcare/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/emcare/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/got-agency/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/got-agency/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/got-agency/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/got-agency/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/holy-smart/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/holy-smart/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/holy-smart/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/holy-smart/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/holy-world/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/holy-world/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/holy-world/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/holy-world/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/kbbi-daring/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/kbbi-daring/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/kbbi-daring/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/kbbi-daring/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/projects/ktadbrnr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mydv.my.id/projects/ktadbrnr/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://mydv.my.id/id/projects/ktadbrnr/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mydv.my.id/projects/ktadbrnr/" />
-  </url>
-  <url>
-    <loc>https://mydv.my.id/portfolio/cv_maulana_yusuf.pdf</loc>
-  </url>
+  <url><loc>https://mydv.my.id/id/projects/ar-rauda/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/bloom/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/cling/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/dtg-soms/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/emcare/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/got-agency/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/holy-smart/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/holy-world/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/kbbi-daring/</loc></url>
+  <url><loc>https://mydv.my.id/id/projects/ktadbrnr/</loc></url>
+  <url><loc>https://mydv.my.id/projects/ar-rauda/</loc></url>
+  <url><loc>https://mydv.my.id/projects/bloom/</loc></url>
+  <url><loc>https://mydv.my.id/projects/cling/</loc></url>
+  <url><loc>https://mydv.my.id/projects/dtg-soms/</loc></url>
+  <url><loc>https://mydv.my.id/projects/emcare/</loc></url>
+  <url><loc>https://mydv.my.id/projects/got-agency/</loc></url>
+  <url><loc>https://mydv.my.id/projects/holy-smart/</loc></url>
+  <url><loc>https://mydv.my.id/projects/holy-world/</loc></url>
+  <url><loc>https://mydv.my.id/projects/kbbi-daring/</loc></url>
+  <url><loc>https://mydv.my.id/projects/ktadbrnr/</loc></url>
+  <url><loc>https://mydv.my.id/portfolio/cv_maulana_yusuf.pdf</loc></url>
 </urlset>
